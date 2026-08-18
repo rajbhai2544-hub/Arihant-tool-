@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arihant Tool - Online Toy Store</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f6f7fb;color:#222}
+header{background:linear-gradient(135deg,#673ab7,#ff4081);color:#fff;padding:16px}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}.logo{font-size:25px;font-weight:bold}
+.cart{border:0;border-radius:22px;padding:10px 16px;color:#673ab7;font-weight:bold}
+.hero{max-width:1100px;margin:18px auto;padding:25px 15px;background:#fff;border-radius:18px;text-align:center;box-shadow:0 3px 12px #0001}
+h1{color:#673ab7;margin:5px}.search{width:min(650px,100%);padding:13px 17px;border:1px solid #ddd;border-radius:25px;font-size:16px}
+.cats{max-width:1100px;margin:10px auto;display:flex;gap:8px;overflow:auto;padding:5px 10px}.cat{border:0;background:#fff;padding:10px 15px;border-radius:20px;white-space:nowrap}.on{background:#673ab7;color:#fff}
+.grid{max-width:1100px;margin:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #0001}.pic{height:160px;background:#eef0ff;display:flex;align-items:center;justify-content:center;font-size:80px}.info{padding:14px}
+.price{font-size:20px;font-weight:bold;color:#e91e63}.old{text-decoration:line-through;color:#999;margin-left:6px;font-size:13px}
+.buy,.order{width:100%;padding:11px;border:0;border-radius:10px;background:#673ab7;color:#fff;font-weight:bold;margin-top:10px}
+.modal{display:none;position:fixed;inset:0;background:#0008;padding:15px;overflow:auto}.box{max-width:520px;margin:35px auto;background:#fff;padding:20px;border-radius:18px}
+input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}.close{float:right;border:0;background:#eee;padding:7px 11px;border-radius:8px}
+.summary{background:#f4f4f4;padding:12px;border-radius:10px;margin:10px 0}footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+<header><nav><div class="logo">🧸 Arihant Tool</div><button class="cart" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button></nav></header>
+<section class="hero"><h1>Online Toy Store 🎁</h1><p>Apna favourite toy choose karein aur order details bharein.</p><input id="search" class="search" placeholder="Toy search karein..." oninput="render()"></section>
+<div class="cats" id="cats"></div><main class="grid" id="grid"></main>
+<footer>© 2026 Arihant Tool • Toy Store</footer>
+
+<div class="modal" id="modal"><div class="box"><button class="close" onclick="closeModal()">✕</button><h2>🛍️ Order Details</h2>
+<div id="summary" class="summary"></div>
+<form onsubmit="placeOrder(event)">
+<input id="name" required placeholder="Customer Name">
+<input id="phone" required type="tel" placeholder="Mobile Number">
+<textarea id="address" required rows="3" placeholder="Delivery Address"></textarea>
+<button class="order">Place Order</button>
+</form></div></div>
+
+<script>
+const products=[
+["Remote Car",799,999,"Vehicles","🚗"],["Teddy Bear",499,699,"Soft Toys","🧸"],["Robot Toy",899,1199,"Robots","🤖"],
+["Building Blocks",599,799,"Games","🧱"],["Puzzle Game",299,399,"Games","🧩"],["Toy Train",699,899,"Vehicles","🚂"],
+["Doll",449,599,"Dolls","🪆"],["Toy Airplane",549,749,"Vehicles","✈️"],["Musical Toy",349,499,"Music","🎵"],["Magic Ball",249,349,"Games","⚽"]
+];
+let active="All",cart=[];
+const cats=["All",...new Set(products.map(p=>p[3]))];
+document.getElementById("cats").innerHTML=cats.map(c=>`<button class="cat ${c==="All"?"on":""}" onclick="pick('${c}',this)">${c}</button>`).join("");
+function pick(c,b){active=c;document.querySelectorAll(".cat").forEach(x=>x.classList.remove("on"));b.classList.add("on");render()}
+function render(){let q=document.getElementById("search").value.toLowerCase();
+let a=products.map((p,i)=>({p,i})).filter(x=>(active==="All"||x.p[3]===active)&&x.p[0].toLowerCase().includes(q));
+document.getElementById("grid").innerHTML=a.length?a.map(x=>`<article class="card"><div class="pic">${x.p[4]}</div><div class="info"><h3>${x.p[0]}</h3><span class="price">₹${x.p[1]}</span><span class="old">₹${x.p[2]}</span><button class="buy" onclick="buy(${x.i})">Buy Now</button></div></article>`).join(""):"<div style='grid-column:1/-1;text-align:center;padding:30px'>Toy nahi mila.</div>"}
+function buy(i){cart=[products[i]];document.getElementById("count").textContent=cart.length;openCart()}
+function openCart(){if(!cart.length)return alert("Pehle koi toy select karein.");document.getElementById("summary").innerHTML=cart.map(p=>`<b>${p[0]}</b> — ₹${p[1]}`).join("<br>")+"<hr><b>Total: ₹"+cart.reduce((s,p)=>s+p[1],0)+"</b>";document.getElementById("modal").style.display="block"}
+function closeModal(){document.getElementById("modal").style.display="none"}
+function placeOrder(e){e.preventDefault();let total=cart.reduce((s,p)=>s+p[1],0);alert("Order details ready!\\n\\nName: "+name.value+"\\nMobile: "+phone.value+"\\nAddress: "+address.value+"\\nTotal: ₹"+total+"\\n\\nNote: यह demo order है; real payment/order server अभी connected नहीं है।");}
+render();
+</script>
+</body></html>
