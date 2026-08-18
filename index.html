@@ -1,57 +1,769 @@
-<!doctype html>
+ <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>Arihant Tool - Online Toy Store</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f6f7fb;color:#222}
-header{background:linear-gradient(135deg,#673ab7,#ff4081);color:#fff;padding:16px}
-nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}.logo{font-size:25px;font-weight:bold}
-.cart{border:0;border-radius:22px;padding:10px 16px;color:#673ab7;font-weight:bold}
-.hero{max-width:1100px;margin:18px auto;padding:25px 15px;background:#fff;border-radius:18px;text-align:center;box-shadow:0 3px 12px #0001}
-h1{color:#673ab7;margin:5px}.search{width:min(650px,100%);padding:13px 17px;border:1px solid #ddd;border-radius:25px;font-size:16px}
-.cats{max-width:1100px;margin:10px auto;display:flex;gap:8px;overflow:auto;padding:5px 10px}.cat{border:0;background:#fff;padding:10px 15px;border-radius:20px;white-space:nowrap}.on{background:#673ab7;color:#fff}
-.grid{max-width:1100px;margin:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #0001}.pic{height:160px;background:#eef0ff;display:flex;align-items:center;justify-content:center;font-size:80px}.info{padding:14px}
-.price{font-size:20px;font-weight:bold;color:#e91e63}.old{text-decoration:line-through;color:#999;margin-left:6px;font-size:13px}
-.buy,.order{width:100%;padding:11px;border:0;border-radius:10px;background:#673ab7;color:#fff;font-weight:bold;margin-top:10px}
-.modal{display:none;position:fixed;inset:0;background:#0008;padding:15px;overflow:auto}.box{max-width:520px;margin:35px auto;background:#fff;padding:20px;border-radius:18px}
-input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}.close{float:right;border:0;background:#eee;padding:7px 11px;border-radius:8px}
-.summary{background:#f4f4f4;padding:12px;border-radius:10px;margin:10px 0}footer{text-align:center;padding:25px;color:#777}
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:#222;
+  background:
+    linear-gradient(#ffffffdd,#ffffffdd),
+    url("https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1800&q=85")
+    center/cover fixed;
+}
+
+header{
+  background:linear-gradient(135deg,#673ab7,#ff4081);
+  color:#fff;
+  padding:16px;
+}
+
+nav{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:bold;
+}
+
+.cart{
+  border:0;
+  border-radius:22px;
+  padding:10px 16px;
+  color:#673ab7;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.hero{
+  max-width:1100px;
+  margin:18px auto;
+  padding:25px 15px;
+  background:#fffffff2;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 3px 12px #0002;
+}
+
+h1{
+  color:#673ab7;
+  margin:5px;
+}
+
+.search{
+  width:min(650px,100%);
+  padding:14px 20px;
+  border:2px solid #ddd;
+  border-radius:25px;
+  font-size:16px;
+  outline:none;
+  transition:.25s;
+}
+
+.search:focus{
+  border-color:#673ab7;
+  box-shadow:0 0 0 4px #673ab722;
+}
+
+.cats{
+  max-width:1100px;
+  margin:10px auto;
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  padding:5px 10px;
+}
+
+.cat{
+  border:0;
+  background:#fff;
+  padding:10px 15px;
+  border-radius:20px;
+  white-space:nowrap;
+  cursor:pointer;
+}
+
+.on{
+  background:#673ab7;
+  color:#fff;
+}
+
+.grid{
+  max-width:1100px;
+  margin:auto;
+  padding:10px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
+  gap:16px;
+}
+
+.card{
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 3px 12px #0002;
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+}
+
+.pic{
+  height:190px;
+  background:#eef0ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.pic img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.info{
+  padding:14px;
+}
+
+.price{
+  font-size:20px;
+  font-weight:bold;
+  color:#e91e63;
+}
+
+.old{
+  text-decoration:line-through;
+  color:#999;
+  margin-left:6px;
+  font-size:13px;
+}
+
+.buy,
+.order,
+.whatsapp{
+  width:100%;
+  padding:11px;
+  border:0;
+  border-radius:10px;
+  color:#fff;
+  font-weight:bold;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+.buy,
+.order{
+  background:#673ab7;
+}
+
+.whatsapp{
+  background:#25D366;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  padding:15px;
+  overflow:auto;
+  z-index:10;
+}
+
+.box{
+  max-width:520px;
+  margin:35px auto;
+  background:#fff;
+  padding:20px;
+  border-radius:18px;
+}
+
+.close{
+  float:right;
+  border:0;
+  background:#eee;
+  padding:7px 11px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+input,
+textarea{
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border:1px solid #ddd;
+  border-radius:9px;
+  font-size:15px;
+}
+
+.summary{
+  background:#f4f4f4;
+  padding:12px;
+  border-radius:10px;
+  margin:10px 0;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:#555;
+}
+
+@media(max-width:600px){
+  .logo{
+    font-size:20px;
+  }
+
+  .hero{
+    margin:10px;
+  }
+
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+
+  .pic{
+    height:140px;
+  }
+
+  .info{
+    padding:10px;
+  }
+
+  .price{
+    font-size:17px;
+  }
+}
 </style>
 </head>
-<body>
-<header><nav><div class="logo">🧸 Arihant Tool</div><button class="cart" onclick="openCart()">🛒 Cart (<span id="count">0</span>)</button></nav></header>
-<section class="hero"><h1>Online Toy Store 🎁</h1><p>Apna favourite toy choose karein aur order details bharein.</p><input id="search" class="search" placeholder="Toy search karein..." oninput="render()"></section>
-<div class="cats" id="cats"></div><main class="grid" id="grid"></main>
-<footer>© 2026 Arihant Tool • Toy Store</footer>
 
-<div class="modal" id="modal"><div class="box"><button class="close" onclick="closeModal()">✕</button><h2>🛍️ Order Details</h2>
+<body>
+
+<header>
+<nav>
+<div class="logo">🧸 Arihant Tool</div>
+
+<button class="cart" onclick="openCart()">
+🛒 Cart (<span id="count">0</span>)
+</button>
+
+</nav>
+</header>
+
+<section class="hero">
+
+<h1>Online Toy Store 🎁</h1>
+
+<p>
+Apna favourite toy choose karein aur order details bharein.
+</p>
+
+<input
+id="search"
+class="search"
+placeholder="🔍 Toy search karein..."
+autocomplete="off"
+>
+
+</section>
+
+<div class="cats" id="cats"></div>
+
+<main class="grid" id="grid"></main>
+
+<footer>
+© 2026 Arihant Tool • Toy Store
+</footer>
+
+
+<div class="modal" id="modal">
+
+<div class="box">
+
+<button class="close" onclick="closeModal()">✕</button>
+
+<h2>🛍️ Order Details</h2>
+
 <div id="summary" class="summary"></div>
+
 <form onsubmit="placeOrder(event)">
-<input id="name" required placeholder="Customer Name">
-<input id="phone" required type="tel" placeholder="Mobile Number">
-<textarea id="address" required rows="3" placeholder="Delivery Address"></textarea>
-<button class="order">Place Order</button>
-</form></div></div>
+
+<input
+id="name"
+required
+placeholder="Customer Name"
+>
+
+<input
+id="phone"
+required
+type="tel"
+placeholder="Mobile Number"
+>
+
+<textarea
+id="address"
+required
+rows="3"
+placeholder="Delivery Address"
+></textarea>
+
+<button class="order">
+Place Order
+</button>
+
+<button
+type="button"
+class="whatsapp"
+onclick="sendWhatsApp()"
+>
+📱 WhatsApp पर Order भेजें
+</button>
+
+</form>
+
+</div>
+</div>
+
 
 <script>
-const products=[
-["Remote Car",799,999,"Vehicles","🚗"],["Teddy Bear",499,699,"Soft Toys","🧸"],["Robot Toy",899,1199,"Robots","🤖"],
-["Building Blocks",599,799,"Games","🧱"],["Puzzle Game",299,399,"Games","🧩"],["Toy Train",699,899,"Vehicles","🚂"],
-["Doll",449,599,"Dolls","🪆"],["Toy Airplane",549,749,"Vehicles","✈️"],["Musical Toy",349,499,"Music","🎵"],["Magic Ball",249,349,"Games","⚽"]
+
+/* =========================
+   WHATSAPP NUMBER
+   ========================= */
+
+const WHATSAPP_NUMBER = "919718790985";
+
+
+/* =========================
+   PRODUCTS
+   ========================= */
+
+const products = [
+
+[
+"Remote Car",
+799,
+999,
+"Vehicles",
+"https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=800&q=85"
+],
+
+[
+"Teddy Bear",
+499,
+699,
+"Soft Toys",
+"https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=800&q=85"
+],
+
+[
+"Robot Toy",
+899,
+1199,
+"Robots",
+"https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=85"
+],
+
+[
+"Building Blocks",
+599,
+799,
+"Games",
+"https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=85"
+],
+
+[
+"Puzzle Game",
+299,
+399,
+"Games",
+"https://images.unsplash.com/photo-1606503153255-59d8b8b8215a?auto=format&fit=crop&w=800&q=85"
+],
+
+[
+"Toy Train",
+699,
+899,
+"Vehicles",
+"https://images.unsplash.com/photo-1514322380348-1f4c4d7e2b1f?auto=format&fit=crop&w=800&q=85"
+],
+
+[
+"Doll",
+449,
+599,
+"Dolls",
+"https://images.unsplash.com/photo-1599623560574-39d485900c95?auto=format&fit=crop&w=800&q=85"
+],
+
+[
+"Toy Airplane",
+549,
+749,
+"Vehicles",
+"https://images.unsplash.com/photo-1521727857535-28d2040112e7?auto=format&fit=crop&w=800&q=85"
+],
+
+[
+"Musical Toy",
+349,
+499,
+"Music",
+"https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=800&q=85"
+],
+
+[
+"Magic Ball",
+249,
+349,
+"Games",
+"https://images.unsplash.com/photo-1614632537190-23e4146777db?auto=format&fit=crop&w=800&q=85"
+]
+
 ];
-let active="All",cart=[];
-const cats=["All",...new Set(products.map(p=>p[3]))];
-document.getElementById("cats").innerHTML=cats.map(c=>`<button class="cat ${c==="All"?"on":""}" onclick="pick('${c}',this)">${c}</button>`).join("");
-function pick(c,b){active=c;document.querySelectorAll(".cat").forEach(x=>x.classList.remove("on"));b.classList.add("on");render()}
-function render(){let q=document.getElementById("search").value.toLowerCase();
-let a=products.map((p,i)=>({p,i})).filter(x=>(active==="All"||x.p[3]===active)&&x.p[0].toLowerCase().includes(q));
-document.getElementById("grid").innerHTML=a.length?a.map(x=>`<article class="card"><div class="pic">${x.p[4]}</div><div class="info"><h3>${x.p[0]}</h3><span class="price">₹${x.p[1]}</span><span class="old">₹${x.p[2]}</span><button class="buy" onclick="buy(${x.i})">Buy Now</button></div></article>`).join(""):"<div style='grid-column:1/-1;text-align:center;padding:30px'>Toy nahi mila.</div>"}
-function buy(i){cart=[products[i]];document.getElementById("count").textContent=cart.length;openCart()}
-function openCart(){if(!cart.length)return alert("Pehle koi toy select karein.");document.getElementById("summary").innerHTML=cart.map(p=>`<b>${p[0]}</b> — ₹${p[1]}`).join("<br>")+"<hr><b>Total: ₹"+cart.reduce((s,p)=>s+p[1],0)+"</b>";document.getElementById("modal").style.display="block"}
-function closeModal(){document.getElementById("modal").style.display="none"}
-function placeOrder(e){e.preventDefault();let total=cart.reduce((s,p)=>s+p[1],0);alert("Order details ready!\\n\\nName: "+name.value+"\\nMobile: "+phone.value+"\\nAddress: "+address.value+"\\nTotal: ₹"+total+"\\n\\nNote: यह demo order है; real payment/order server अभी connected नहीं है।");}
+
+
+let active="All";
+let cart=[];
+
+
+/* =========================
+   CATEGORIES
+   ========================= */
+
+const cats=[
+"All",
+...new Set(products.map(p=>p[3]))
+];
+
+document.getElementById("cats").innerHTML=
+
+cats.map(c=>`
+
+<button
+class="cat ${c==="All"?"on":""}"
+onclick="pick('${c}',this)"
+>
+${c}
+</button>
+
+`).join("");
+
+
+function pick(c,b){
+
+active=c;
+
+document
+.querySelectorAll(".cat")
+.forEach(x=>x.classList.remove("on"));
+
+b.classList.add("on");
+
 render();
+
+}
+
+
+/* =========================
+   SMOOTH SEARCH
+   ========================= */
+
+let searchTimer;
+
+document
+.getElementById("search")
+.addEventListener("input",function(){
+
+clearTimeout(searchTimer);
+
+searchTimer=setTimeout(function(){
+
+render();
+
+},50);
+
+});
+
+
+function render(){
+
+let q=document
+.getElementById("search")
+.value
+.trim()
+.toLowerCase();
+
+let a=products
+.map((p,i)=>({p,i}))
+.filter(x=>{
+
+let name=x.p[0].toLowerCase();
+let category=x.p[3].toLowerCase();
+
+return (
+
+(active==="All" || x.p[3]===active)
+
+&&
+
+(
+name.includes(q)
+||
+category.includes(q)
+)
+
+);
+
+});
+
+
+document.getElementById("grid").innerHTML=
+
+a.length
+
+?
+
+a.map(x=>`
+
+<article class="card">
+
+<div class="pic">
+
+<img
+src="${x.p[4]}"
+alt="${x.p[0]}"
+loading="lazy"
+>
+
+</div>
+
+<div class="info">
+
+<h3>${x.p[0]}</h3>
+
+<span class="price">
+₹${x.p[1]}
+</span>
+
+<span class="old">
+₹${x.p[2]}
+</span>
+
+<button
+class="buy"
+onclick="buy(${x.i})"
+>
+Buy Now
+</button>
+
+</div>
+
+</article>
+
+`).join("")
+
+:
+
+`
+
+<div style="
+grid-column:1/-1;
+text-align:center;
+padding:30px;
+background:#fff;
+border-radius:15px
+">
+
+🔍 Toy nahi mila.
+
+<br>
+
+Thoda alag naam se search karke dekhein.
+
+</div>
+
+`;
+
+}
+
+
+/* =========================
+   BUY
+   ========================= */
+
+function buy(i){
+
+cart=[products[i]];
+
+document.getElementById("count").textContent=cart.length;
+
+openCart();
+
+}
+
+
+/* =========================
+   CART
+   ========================= */
+
+function openCart(){
+
+if(!cart.length){
+
+alert("Pehle koi toy select karein.");
+
+return;
+
+}
+
+document.getElementById("summary").innerHTML=
+
+cart.map(p=>
+`<b>${p[0]}</b> — ₹${p[1]}`
+).join("<br>")
+
++
+
+"<hr><b>Total: ₹"+
+cart.reduce((s,p)=>s+p[1],0)
++"</b>";
+
+document.getElementById("modal").style.display="block";
+
+}
+
+
+function closeModal(){
+
+document.getElementById("modal").style.display="none";
+
+}
+
+
+/* =========================
+   NORMAL ORDER
+   ========================= */
+
+function placeOrder(e){
+
+e.preventDefault();
+
+let total=
+cart.reduce((s,p)=>s+p[1],0);
+
+alert(
+"Order details ready!\n\n"+
+"Name: "+document.getElementById("name").value+
+"\nMobile: "+document.getElementById("phone").value+
+"\nAddress: "+document.getElementById("address").value+
+"\nTotal: ₹"+total+
+"\n\nNote: यह demo order है।"
+);
+
+}
+
+
+/* =========================
+   WHATSAPP ORDER
+   ========================= */
+
+function sendWhatsApp(){
+
+if(!cart.length){
+
+alert("Pehle koi toy select karein.");
+
+return;
+
+}
+
+let total=
+cart.reduce((s,p)=>s+p[1],0);
+
+let productText=
+cart.map(p=>
+p[0]+" - ₹"+p[1]
+).join("\n");
+
+let customerName=
+document.getElementById("name").value;
+
+let customerPhone=
+document.getElementById("phone").value;
+
+let customerAddress=
+document.getElementById("address").value;
+
+
+if(!customerName || !customerPhone || !customerAddress){
+
+alert("Please Name, Mobile Number aur Address bharein.");
+
+return;
+
+}
+
+
+let message=
+
+"🛍️ *Arihant Tool Order*\n\n"+
+
+"📦 *Product:*\n"+
+productText+
+
+"\n\n💰 *Total: ₹"+
+total+"*"+
+
+"\n\n👤 *Name:* "+
+customerName+
+
+"\n📱 *Mobile:* "+
+customerPhone+
+
+"\n📍 *Address:* "+
+customerAddress+
+
+"\n\n🙏 Arihant Tool se order";
+
+
+let url=
+"https://wa.me/"+
+WHATSAPP_NUMBER+
+"?text="+
+encodeURIComponent(message);
+
+
+window.open(url,"_blank");
+
+}
+
+
+/* =========================
+   START
+   ========================= */
+
+render();
+
 </script>
-</body></html>
+
+</body>
+</html>
