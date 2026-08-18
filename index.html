@@ -898,3 +898,554 @@ startMemory();
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>Battle Arena</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#07111f;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
+ touch-action:none;
+}
+#game{
+ position:relative;
+ width:100vw;
+ height:100vh;
+ overflow:hidden;
+ background:
+ linear-gradient(#0004,#0004),
+ repeating-linear-gradient(45deg,#173b2a 0 25px,#1d4930 25px 50px);
+}
+#hud{
+ position:absolute;
+ top:10px;
+ left:10px;
+ right:10px;
+ z-index:20;
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ font-weight:bold;
+}
+.box{
+ background:#0009;
+ padding:9px 12px;
+ border-radius:12px;
+ border:1px solid #ffffff33;
+}
+#player{
+ position:absolute;
+ width:38px;
+ height:38px;
+ border-radius:50%;
+ background:#38bdf8;
+ border:3px solid white;
+ z-index:8;
+ box-shadow:0 0 15px #38bdf8;
+}
+#player:after{
+ content:"";
+ position:absolute;
+ width:22px;
+ height:7px;
+ background:#111;
+ right:-17px;
+ top:13px;
+ border-radius:5px;
+ transform-origin:left center;
+}
+.enemy{
+ position:absolute;
+ width:34px;
+ height:34px;
+ border-radius:50%;
+ background:#ef4444;
+ border:3px solid #fecaca;
+ z-index:7;
+}
+.bullet{
+ position:absolute;
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#fde047;
+ box-shadow:0 0 8px #fde047;
+ z-index:10;
+}
+.coin{
+ position:absolute;
+ font-size:25px;
+ z-index:6;
+}
+#zone{
+ position:absolute;
+ border:4px solid #60a5fa;
+ border-radius:50%;
+ width:85vw;
+ height:85vw;
+ max-width:700px;
+ max-height:700px;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ box-shadow:0 0 40px #2563eb55 inset;
+ pointer-events:none;
+ z-index:3;
+}
+#menu,#gameover{
+ position:absolute;
+ inset:0;
+ background:#020617dd;
+ z-index:50;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+#gameover{display:none}
+h1{font-size:42px;margin:0 0 10px}
+input{
+ padding:14px;
+ width:240px;
+ border:0;
+ border-radius:12px;
+ font-size:18px;
+ text-align:center;
+}
+button{
+ margin-top:15px;
+ padding:13px 25px;
+ border:0;
+ border-radius:25px;
+ background:#22c55e;
+ color:white;
+ font-size:18px;
+ font-weight:bold;
+}
+#controls{
+ position:absolute;
+ bottom:20px;
+ left:20px;
+ z-index:30;
+ display:grid;
+ grid-template-columns:55px 55px 55px;
+ grid-template-rows:55px 55px 55px;
+ gap:5px;
+}
+.ctrl{
+ background:#0008;
+ border:1px solid #ffffff55;
+ border-radius:15px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:24px;
+}
+.empty{visibility:hidden}
+#fire{
+ position:absolute;
+ right:25px;
+ bottom:45px;
+ width:90px;
+ height:90px;
+ border-radius:50%;
+ background:#dc2626cc;
+ border:4px solid #fecaca;
+ z-index:30;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:32px;
+}
+.small{
+ opacity:.8;
+ font-size:14px;
+ margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+ <div id="hud">
+   <div class="box">👤 <span id="name">Player</span></div>
+   <div class="box">❤️ <span id="hp">100</span></div>
+   <div class="box">🪙 <span id="coins">0</span></div>
+   <div class="box">🏆 <span id="score">0</span></div>
+ </div>
+
+ <div id="zone"></div>
+ <div id="player"></div>
+
+ <div id="controls">
+   <div class="ctrl empty"></div>
+   <div class="ctrl" data-key="up">⬆️</div>
+   <div class="ctrl empty"></div>
+   <div class="ctrl" data-key="left">⬅️</div>
+   <div class="ctrl" data-key="down">⬇️</div>
+   <div class="ctrl" data-key="right">➡️</div>
+ </div>
+
+ <div id="fire">🔫</div>
+
+ <div id="menu">
+   <h1>⚔️ BATTLE ARENA</h1>
+   <p>अपना खिलाड़ी नाम डालो</p>
+   <input id="username" placeholder="Player Name" maxlength="15">
+   <button onclick="startGame()">START BATTLE</button>
+   <div class="small">WASD / Arrow Keys से चलें • FIRE से गोली चलाएँ</div>
+ </div>
+
+ <div id="gameover">
+   <h1>💥 GAME OVER</h1>
+   <p id="result"></p>
+   <button onclick="startGame()">PLAY AGAIN</button>
+ </div>
+
+</div>
+
+<script>
+const game=document.getElementById("game");
+const playerEl=document.getElementById("player");
+
+let player={x:innerWidth/2,y:innerHeight/2};
+let hp=100;
+let coins=0;
+let score=0;
+let running=false;
+
+let keys={};
+let enemies=[];
+let bullets=[];
+let coinItems=[];
+
+let enemyTimer;
+let coinTimer;
+let lastShot=0;
+
+const savedName=localStorage.getItem("battleName");
+if(savedName) document.getElementById("username").value=savedName;
+
+function startGame(){
+
+ const name=document.getElementById("username").value.trim() || "Player";
+ localStorage.setItem("battleName",name);
+ document.getElementById("name").textContent=name;
+
+ hp=100;
+ coins=0;
+ score=0;
+
+ enemies.forEach(e=>e.el.remove());
+ bullets.forEach(b=>b.el.remove());
+ coinItems.forEach(c=>c.el.remove());
+
+ enemies=[];
+ bullets=[];
+ coinItems=[];
+
+ player.x=innerWidth/2;
+ player.y=innerHeight/2;
+
+ document.getElementById("hp").textContent=hp;
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("score").textContent=score;
+
+ document.getElementById("menu").style.display="none";
+ document.getElementById("gameover").style.display="none";
+
+ running=true;
+
+ clearInterval(enemyTimer);
+ clearInterval(coinTimer);
+
+ enemyTimer=setInterval(createEnemy,1200);
+ coinTimer=setInterval(createCoin,2500);
+
+ requestAnimationFrame(loop);
+}
+
+function createEnemy(){
+
+ if(!running)return;
+
+ const el=document.createElement("div");
+ el.className="enemy";
+
+ let x=Math.random()*innerWidth;
+ let y=Math.random()*innerHeight;
+
+ if(Math.abs(x-player.x)<180) x+=200;
+
+ el.style.left=x+"px";
+ el.style.top=y+"px";
+
+ game.appendChild(el);
+
+ enemies.push({
+   el,
+   x,
+   y,
+   hp:30,
+   speed:0.7+Math.random()*0.7
+ });
+}
+
+function createCoin(){
+
+ if(!running)return;
+
+ const el=document.createElement("div");
+ el.className="coin";
+ el.textContent="🪙";
+
+ const x=40+Math.random()*(innerWidth-80);
+ const y=80+Math.random()*(innerHeight-160);
+
+ el.style.left=x+"px";
+ el.style.top=y+"px";
+
+ game.appendChild(el);
+
+ coinItems.push({el,x,y});
+}
+
+function shoot(){
+
+ if(!running)return;
+
+ const now=Date.now();
+
+ if(now-lastShot<180)return;
+
+ lastShot=now;
+
+ let target=null;
+ let dist=Infinity;
+
+ enemies.forEach(e=>{
+   const d=Math.hypot(e.x-player.x,e.y-player.y);
+   if(d<dist){
+     dist=d;
+     target=e;
+   }
+ });
+
+ if(!target)return;
+
+ const dx=target.x-player.x;
+ const dy=target.y-player.y;
+ const len=Math.hypot(dx,dy)||1;
+
+ const bullet=document.createElement("div");
+ bullet.className="bullet";
+
+ bullet.style.left=player.x+"px";
+ bullet.style.top=player.y+"px";
+
+ game.appendChild(bullet);
+
+ bullets.push({
+   el:bullet,
+   x:player.x,
+   y:player.y,
+   vx:dx/len*9,
+   vy:dy/len*9
+ });
+}
+
+function loop(){
+
+ if(!running)return;
+
+ movePlayer();
+ updateEnemies();
+ updateBullets();
+ updateCoins();
+
+ requestAnimationFrame(loop);
+}
+
+function movePlayer(){
+
+ let dx=0,dy=0;
+
+ if(keys.ArrowUp||keys.w||keys.up)dy=-4;
+ if(keys.ArrowDown||keys.s||keys.down)dy=4;
+ if(keys.ArrowLeft||keys.a||keys.left)dx=-4;
+ if(keys.ArrowRight||keys.d||keys.right)dx=4;
+
+ player.x+=dx;
+ player.y+=dy;
+
+ player.x=Math.max(20,Math.min(innerWidth-20,player.x));
+ player.y=Math.max(60,Math.min(innerHeight-20,player.y));
+
+ playerEl.style.left=(player.x-19)+"px";
+ playerEl.style.top=(player.y-19)+"px";
+}
+
+function updateEnemies(){
+
+ enemies.forEach((e,i)=>{
+
+   const dx=player.x-e.x;
+   const dy=player.y-e.y;
+   const d=Math.hypot(dx,dy)||1;
+
+   e.x+=dx/d*e.speed;
+   e.y+=dy/d*e.speed;
+
+   e.el.style.left=(e.x-17)+"px";
+   e.el.style.top=(e.y-17)+"px";
+
+   if(d<40){
+
+     hp-=0.25;
+
+     document.getElementById("hp").textContent=Math.max(0,Math.floor(hp));
+
+     if(hp<=0) gameOver();
+   }
+ });
+}
+
+function updateBullets(){
+
+ bullets.forEach((b,bi)=>{
+
+   b.x+=b.vx;
+   b.y+=b.vy;
+
+   b.el.style.left=b.x+"px";
+   b.el.style.top=b.y+"px";
+
+   if(
+     b.x<0||b.x>innerWidth||
+     b.y<0||b.y>innerHeight
+   ){
+     b.el.remove();
+     bullets.splice(bi,1);
+     return;
+   }
+
+   enemies.forEach((e,ei)=>{
+
+     if(Math.hypot(b.x-e.x,b.y-e.y)<25){
+
+       e.hp-=30;
+
+       b.el.remove();
+       bullets.splice(bi,1);
+
+       if(e.hp<=0){
+
+         e.el.remove();
+         enemies.splice(ei,1);
+
+         score+=10;
+         coins+=5;
+
+         document.getElementById("score").textContent=score;
+         document.getElementById("coins").textContent=coins;
+
+         localStorage.setItem("bestScore",score);
+       }
+     }
+   });
+ });
+}
+
+function updateCoins(){
+
+ coinItems.forEach((c,i)=>{
+
+   if(Math.hypot(player.x-c.x,player.y-c.y)<35){
+
+     coins+=10;
+     score+=5;
+
+     document.getElementById("coins").textContent=coins;
+     document.getElementById("score").textContent=score;
+
+     c.el.remove();
+     coinItems.splice(i,1);
+   }
+ });
+}
+
+function gameOver(){
+
+ if(!running)return;
+
+ running=false;
+
+ clearInterval(enemyTimer);
+ clearInterval(coinTimer);
+
+ document.getElementById("result").innerHTML=
+   "🏆 Score: <b>"+score+"</b><br>🪙 Coins: <b>"+coins+"</b>";
+
+ document.getElementById("gameover").style.display="flex";
+}
+
+document.addEventListener("keydown",e=>{
+ keys[e.key]=true;
+});
+
+document.addEventListener("keyup",e=>{
+ keys[e.key]=false;
+});
+
+document.querySelectorAll(".ctrl").forEach(btn=>{
+
+ const key=btn.dataset.key;
+
+ if(!key)return;
+
+ btn.addEventListener("touchstart",e=>{
+   e.preventDefault();
+   keys[key]=true;
+ });
+
+ btn.addEventListener("touchend",e=>{
+   e.preventDefault();
+   keys[key]=false;
+ });
+
+ btn.addEventListener("mousedown",()=>{
+   keys[key]=true;
+ });
+
+ btn.addEventListener("mouseup",()=>{
+   keys[key]=false;
+ });
+
+});
+
+document.getElementById("fire").addEventListener("touchstart",e=>{
+ e.preventDefault();
+ shoot();
+});
+
+document.getElementById("fire").addEventListener("click",shoot);
+
+</script>
+
+</body>
+</html>
+
+
+
+
