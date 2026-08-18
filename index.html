@@ -1,4 +1,4 @@
-l<!doctype html>
+<!doctype html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
@@ -20,7 +20,6 @@ body{
   background-attachment:fixed;
 }
 
-/* HEADER */
 header{
   background:linear-gradient(135deg,#ff512f,#dd2476,#6a5cff);
   color:white;
@@ -38,7 +37,6 @@ header p{
   margin:6px 0 0;
 }
 
-/* SEARCH */
 .search-box{
   max-width:700px;
   margin:20px auto;
@@ -63,7 +61,6 @@ header p{
   transform:scale(1.01);
 }
 
-/* MAIN */
 .container{
   max-width:1100px;
   margin:auto;
@@ -76,7 +73,6 @@ header p{
   gap:20px;
 }
 
-/* PRODUCT CARD */
 .card{
   background:#ffffffee;
   border-radius:18px;
@@ -152,41 +148,6 @@ button:active{
   font-size:18px;
 }
 
-/* ADD PRODUCT */
-.admin{
-  background:#ffffffee;
-  max-width:700px;
-  margin:30px auto;
-  padding:20px;
-  border-radius:18px;
-  box-shadow:0 5px 18px #9998;
-}
-
-.admin h2{
-  margin-top:0;
-}
-
-.admin input{
-  width:100%;
-  padding:13px;
-  margin:7px 0;
-  border:1px solid #bbb;
-  border-radius:10px;
-  outline:none;
-}
-
-.admin input:focus{
-  border-color:#ff512f;
-}
-
-.add{
-  background:linear-gradient(135deg,#ff512f,#dd2476);
-  color:white;
-  width:100%;
-  margin-top:8px;
-}
-
-/* GAMES */
 .games{
   margin:30px auto;
   max-width:900px;
@@ -231,7 +192,6 @@ button:active{
   min-height:25px;
 }
 
-/* MEMORY GAME */
 .memory-board{
   display:grid;
   grid-template-columns:repeat(4,60px);
@@ -290,7 +250,6 @@ footer{
   <p>Online Toy Store 🎁 | Games 🎮</p>
 </header>
 
-<!-- SEARCH -->
 <div class="search-box">
   <input
     type="text"
@@ -302,41 +261,10 @@ footer{
 
 <div class="container">
 
-  <!-- PRODUCTS -->
   <div class="products" id="products"></div>
 
   <div class="no-result" id="noResult">
     😔 कोई Toy नहीं मिला
-  </div>
-
-  <!-- ADD PRODUCT -->
-  <div class="admin">
-
-    <h2>➕ नया Toy जोड़ें</h2>
-
-    <input id="newName" placeholder="Toy का नाम">
-
-    <input
-      id="newPrice"
-      type="number"
-      placeholder="Toy की कीमत"
-    >
-
-    <input
-      id="newOldPrice"
-      type="number"
-      placeholder="पुरानी कीमत (Optional)"
-    >
-
-    <input
-      id="newImage"
-      placeholder="Photo का URL"
-    >
-
-    <button class="add" onclick="addProduct()">
-      ➕ नया Toy जोड़ें
-    </button>
-
   </div>
 
   <!-- GAMES -->
@@ -451,12 +379,9 @@ footer{
 
 </footer>
 
-
 <script>
 
-/* =========================================
-   PRODUCTS
-========================================= */
+/* PRODUCTS */
 
 let products = [
 
@@ -505,9 +430,7 @@ let products = [
 ];
 
 
-/* =========================================
-   SHOW PRODUCTS
-========================================= */
+/* SHOW PRODUCTS */
 
 function showProducts(list=products){
 
@@ -569,9 +492,7 @@ function showProducts(list=products){
 }
 
 
-/* =========================================
-   SMOOTH SEARCH
-========================================= */
+/* SEARCH */
 
 let searchTimer;
 
@@ -600,9 +521,7 @@ document
 });
 
 
-/* =========================================
-   WHATSAPP ORDER
-========================================= */
+/* WHATSAPP ORDER */
 
 function buyProduct(index){
 
@@ -614,13 +533,6 @@ function buyProduct(index){
     " खरीदना है। कीमत ₹" +
     product.price +
     " है।";
-
-  /*
-    आपका WhatsApp नंबर:
-    +91 9718790985
-
-    WhatsApp link में + और spaces नहीं लगते।
-  */
 
   const whatsappNumber="919718790985";
 
@@ -634,63 +546,7 @@ function buyProduct(index){
 }
 
 
-/* =========================================
-   ADD NEW PRODUCT
-========================================= */
-
-function addProduct(){
-
-  const name=
-    document.getElementById("newName")
-    .value.trim();
-
-  const price=
-    Number(
-      document.getElementById("newPrice").value
-    );
-
-  const oldPrice=
-    Number(
-      document.getElementById("newOldPrice").value
-    );
-
-  const image=
-    document.getElementById("newImage")
-    .value.trim();
-
-  if(!name || !price || !image){
-
-    alert(
-      "कृपया Toy का नाम, कीमत और Photo डालें।"
-    );
-
-    return;
-  }
-
-  products.push({
-
-    name:name,
-    price:price,
-    oldPrice:oldPrice || null,
-    image:image
-
-  });
-
-  showProducts();
-
-  document.getElementById("newName").value="";
-  document.getElementById("newPrice").value="";
-  document.getElementById("newOldPrice").value="";
-  document.getElementById("newImage").value="";
-
-  alert("✅ नया Toy जोड़ दिया गया!");
-
-}
-
-
-/* =========================================
-   GAME 1 - GUESS NUMBER
-========================================= */
+/* GUESS NUMBER */
 
 let secretNumber=
   Math.floor(Math.random()*10)+1;
@@ -730,9 +586,7 @@ function guessNumber(){
 }
 
 
-/* =========================================
-   GAME 2 - ROCK PAPER SCISSORS
-========================================= */
+/* ROCK PAPER SCISSORS */
 
 function playRPS(player){
 
@@ -778,9 +632,7 @@ function playRPS(player){
 }
 
 
-/* =========================================
-   GAME 3 - MEMORY MATCH
-========================================= */
+/* MEMORY GAME */
 
 const memoryEmojis=[
   "🐶","🐱",
@@ -815,7 +667,7 @@ function startMemory(){
   secondCard=null;
   lockBoard=false;
 
-  memoryCards.forEach((emoji,index)=>{
+  memoryCards.forEach((emoji)=>{
 
     const card=
       document.createElement("div");
@@ -887,9 +739,7 @@ function flipCard(card,emoji){
 }
 
 
-/* =========================================
-   START
-========================================= */
+/* START */
 
 showProducts();
 startMemory();
