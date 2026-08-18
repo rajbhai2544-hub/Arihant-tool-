@@ -1,4 +1,4 @@
- <!doctype html>
+l<!doctype html>
 <html lang="hi">
 <head>
 <meta charset="utf-8">
@@ -14,241 +14,270 @@ body{
   font-family:Arial,sans-serif;
   color:#222;
   background:
-    linear-gradient(#ffffffdd,#ffffffdd),
-    url("https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=1800&q=85")
-    center/cover fixed;
+    radial-gradient(circle at top left,#fff3b0aa,transparent 35%),
+    radial-gradient(circle at bottom right,#ffc1e3aa,transparent 35%),
+    linear-gradient(135deg,#e0f7ff,#fff0f7,#fffbe6);
+  background-attachment:fixed;
 }
 
+/* HEADER */
 header{
-  background:linear-gradient(135deg,#673ab7,#ff4081);
-  color:#fff;
-  padding:16px;
-}
-
-nav{
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.logo{
-  font-size:25px;
-  font-weight:bold;
-}
-
-.cart{
-  border:0;
-  border-radius:22px;
-  padding:10px 16px;
-  color:#673ab7;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.hero{
-  max-width:1100px;
-  margin:18px auto;
-  padding:25px 15px;
-  background:#fffffff2;
-  border-radius:18px;
+  background:linear-gradient(135deg,#ff512f,#dd2476,#6a5cff);
+  color:white;
+  padding:20px 15px;
   text-align:center;
-  box-shadow:0 3px 12px #0002;
+  box-shadow:0 4px 15px #777;
 }
 
-h1{
-  color:#673ab7;
-  margin:5px;
+header h1{
+  margin:0;
+  font-size:30px;
 }
 
-.search{
-  width:min(650px,100%);
-  padding:14px 20px;
-  border:2px solid #ddd;
-  border-radius:25px;
-  font-size:16px;
+header p{
+  margin:6px 0 0;
+}
+
+/* SEARCH */
+.search-box{
+  max-width:700px;
+  margin:20px auto;
+  padding:0 15px;
+}
+
+#search{
+  width:100%;
+  padding:16px 20px;
+  border:2px solid #ff512f;
+  border-radius:35px;
+  font-size:17px;
   outline:none;
+  background:white;
+  box-shadow:0 5px 18px #aaa;
   transition:.25s;
 }
 
-.search:focus{
-  border-color:#673ab7;
-  box-shadow:0 0 0 4px #673ab722;
+#search:focus{
+  border-color:#6a5cff;
+  box-shadow:0 5px 22px #888;
+  transform:scale(1.01);
 }
 
-.cats{
-  max-width:1100px;
-  margin:10px auto;
-  display:flex;
-  gap:8px;
-  overflow:auto;
-  padding:5px 10px;
-}
-
-.cat{
-  border:0;
-  background:#fff;
-  padding:10px 15px;
-  border-radius:20px;
-  white-space:nowrap;
-  cursor:pointer;
-}
-
-.on{
-  background:#673ab7;
-  color:#fff;
-}
-
-.grid{
+/* MAIN */
+.container{
   max-width:1100px;
   margin:auto;
-  padding:10px;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
-  gap:16px;
+  padding:10px 15px 40px;
 }
 
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+/* PRODUCT CARD */
 .card{
-  background:#fff;
-  border-radius:16px;
+  background:#ffffffee;
+  border-radius:18px;
   overflow:hidden;
-  box-shadow:0 3px 12px #0002;
-  transition:.2s;
+  box-shadow:0 6px 18px #9998;
+  transition:.25s;
+  border:1px solid #ffffff;
 }
 
 .card:hover{
-  transform:translateY(-4px);
+  transform:translateY(-6px);
+  box-shadow:0 12px 25px #7778;
 }
 
-.pic{
-  height:190px;
-  background:#eef0ff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-}
-
-.pic img{
+.card img{
   width:100%;
-  height:100%;
+  height:220px;
   object-fit:cover;
+  display:block;
 }
 
-.info{
-  padding:14px;
+.card-content{
+  padding:15px;
+}
+
+.card h3{
+  margin:0 0 8px;
+  font-size:20px;
 }
 
 .price{
-  font-size:20px;
+  color:#e63946;
+  font-size:21px;
   font-weight:bold;
-  color:#e91e63;
+  margin:8px 0;
 }
 
-.old{
+.old-price{
+  color:#888;
   text-decoration:line-through;
-  color:#999;
-  margin-left:6px;
-  font-size:13px;
+  font-size:14px;
+  margin-left:5px;
 }
 
-.buy,
-.order,
-.whatsapp{
-  width:100%;
-  padding:11px;
+button{
   border:0;
-  border-radius:10px;
-  color:#fff;
-  font-weight:bold;
-  margin-top:10px;
+  padding:11px 16px;
+  border-radius:25px;
   cursor:pointer;
+  font-weight:bold;
+  transition:.2s;
 }
 
-.buy,
-.order{
-  background:#673ab7;
+button:active{
+  transform:scale(.96);
 }
 
-.whatsapp{
-  background:#25D366;
+.buy{
+  background:#25d366;
+  color:white;
+  width:100%;
+  font-size:16px;
 }
 
-.modal{
+.buy:hover{
+  background:#128c45;
+}
+
+.no-result{
+  text-align:center;
   display:none;
-  position:fixed;
-  inset:0;
-  background:#0008;
-  padding:15px;
-  overflow:auto;
-  z-index:10;
+  padding:30px;
+  font-size:18px;
 }
 
-.box{
-  max-width:520px;
-  margin:35px auto;
-  background:#fff;
+/* ADD PRODUCT */
+.admin{
+  background:#ffffffee;
+  max-width:700px;
+  margin:30px auto;
   padding:20px;
   border-radius:18px;
+  box-shadow:0 5px 18px #9998;
 }
 
-.close{
-  float:right;
-  border:0;
-  background:#eee;
-  padding:7px 11px;
-  border-radius:8px;
-  cursor:pointer;
+.admin h2{
+  margin-top:0;
 }
 
-input,
-textarea{
+.admin input{
   width:100%;
-  padding:12px;
+  padding:13px;
   margin:7px 0;
-  border:1px solid #ddd;
-  border-radius:9px;
-  font-size:15px;
+  border:1px solid #bbb;
+  border-radius:10px;
+  outline:none;
 }
 
-.summary{
-  background:#f4f4f4;
+.admin input:focus{
+  border-color:#ff512f;
+}
+
+.add{
+  background:linear-gradient(135deg,#ff512f,#dd2476);
+  color:white;
+  width:100%;
+  margin-top:8px;
+}
+
+/* GAMES */
+.games{
+  margin:30px auto;
+  max-width:900px;
+}
+
+.games-title{
+  text-align:center;
+  font-size:27px;
+  margin-bottom:18px;
+}
+
+.game{
+  background:#ffffffee;
+  margin:18px 0;
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 5px 18px #9998;
+  text-align:center;
+}
+
+.game h3{
+  margin-top:0;
+}
+
+.game input{
   padding:12px;
+  border:1px solid #aaa;
   border-radius:10px;
-  margin:10px 0;
+  width:180px;
+  max-width:100%;
+}
+
+.game-btn{
+  background:#6a5cff;
+  color:white;
+  margin:5px;
+}
+
+.game-result{
+  font-weight:bold;
+  margin-top:12px;
+  min-height:25px;
+}
+
+/* MEMORY GAME */
+.memory-board{
+  display:grid;
+  grid-template-columns:repeat(4,60px);
+  justify-content:center;
+  gap:8px;
+  margin-top:15px;
+}
+
+.memory-card{
+  width:60px;
+  height:60px;
+  border-radius:10px;
+  background:#6a5cff;
+  color:white;
+  font-size:25px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
 }
 
 footer{
+  background:#222;
+  color:white;
   text-align:center;
-  padding:25px;
-  color:#555;
+  padding:20px;
+  margin-top:30px;
 }
 
-@media(max-width:600px){
-  .logo{
-    font-size:20px;
+@media(max-width:500px){
+
+  header h1{
+    font-size:25px;
   }
 
-  .hero{
-    margin:10px;
+  .card img{
+    height:200px;
   }
 
-  .grid{
-    grid-template-columns:repeat(2,1fr);
-    gap:10px;
+  .memory-board{
+    grid-template-columns:repeat(4,55px);
   }
 
-  .pic{
-    height:140px;
-  }
-
-  .info{
-    padding:10px;
-  }
-
-  .price{
-    font-size:17px;
+  .memory-card{
+    width:55px;
+    height:55px;
   }
 }
 </style>
@@ -257,235 +286,292 @@ footer{
 <body>
 
 <header>
-<nav>
-<div class="logo">🧸 Arihant Tool</div>
-
-<button class="cart" onclick="openCart()">
-🛒 Cart (<span id="count">0</span>)
-</button>
-
-</nav>
+  <h1>🧸 Arihant Tool</h1>
+  <p>Online Toy Store 🎁 | Games 🎮</p>
 </header>
 
-<section class="hero">
+<!-- SEARCH -->
+<div class="search-box">
+  <input
+    type="text"
+    id="search"
+    placeholder="🔍 Toy खोजें..."
+    autocomplete="off"
+  >
+</div>
 
-<h1>Online Toy Store 🎁</h1>
+<div class="container">
 
-<p>
-Apna favourite toy choose karein aur order details bharein.
-</p>
+  <!-- PRODUCTS -->
+  <div class="products" id="products"></div>
 
-<input
-id="search"
-class="search"
-placeholder="🔍 Toy search karein..."
-autocomplete="off"
->
+  <div class="no-result" id="noResult">
+    😔 कोई Toy नहीं मिला
+  </div>
 
-</section>
+  <!-- ADD PRODUCT -->
+  <div class="admin">
 
-<div class="cats" id="cats"></div>
+    <h2>➕ नया Toy जोड़ें</h2>
 
-<main class="grid" id="grid"></main>
+    <input id="newName" placeholder="Toy का नाम">
+
+    <input
+      id="newPrice"
+      type="number"
+      placeholder="Toy की कीमत"
+    >
+
+    <input
+      id="newOldPrice"
+      type="number"
+      placeholder="पुरानी कीमत (Optional)"
+    >
+
+    <input
+      id="newImage"
+      placeholder="Photo का URL"
+    >
+
+    <button class="add" onclick="addProduct()">
+      ➕ नया Toy जोड़ें
+    </button>
+
+  </div>
+
+  <!-- GAMES -->
+  <div class="games">
+
+    <h2 class="games-title">
+      🎮 छोटे-छोटे Games
+    </h2>
+
+    <!-- GUESS NUMBER -->
+    <div class="game">
+
+      <h3>🎯 Guess Number</h3>
+
+      <p>1 से 10 के बीच नंबर Guess करो!</p>
+
+      <input
+        type="number"
+        id="guessInput"
+        min="1"
+        max="10"
+        placeholder="1 - 10"
+      >
+
+      <br><br>
+
+      <button
+        class="game-btn"
+        onclick="guessNumber()"
+      >
+        🎯 Guess
+      </button>
+
+      <div
+        class="game-result"
+        id="guessResult"
+      ></div>
+
+    </div>
+
+    <!-- ROCK PAPER SCISSORS -->
+    <div class="game">
+
+      <h3>✊ Rock Paper Scissors</h3>
+
+      <p>अपना choice चुनो:</p>
+
+      <button
+        class="game-btn"
+        onclick="playRPS('rock')"
+      >
+        ✊ Rock
+      </button>
+
+      <button
+        class="game-btn"
+        onclick="playRPS('paper')"
+      >
+        ✋ Paper
+      </button>
+
+      <button
+        class="game-btn"
+        onclick="playRPS('scissors')"
+      >
+        ✌️ Scissors
+      </button>
+
+      <div
+        class="game-result"
+        id="rpsResult"
+      ></div>
+
+    </div>
+
+    <!-- MEMORY GAME -->
+    <div class="game">
+
+      <h3>🧠 Memory Match</h3>
+
+      <p>एक जैसे दो Emoji खोजो!</p>
+
+      <button
+        class="game-btn"
+        onclick="startMemory()"
+      >
+        🔄 New Game
+      </button>
+
+      <div
+        class="memory-board"
+        id="memoryBoard"
+      ></div>
+
+    </div>
+
+  </div>
+
+</div>
 
 <footer>
-© 2026 Arihant Tool • Toy Store
+
+  <b>🧸 Arihant Tool</b>
+
+  <br>
+
+  Online Toy Store 🎁
+
+  <br><br>
+
+  © 2026 Arihant Tool
+
 </footer>
-
-
-<div class="modal" id="modal">
-
-<div class="box">
-
-<button class="close" onclick="closeModal()">✕</button>
-
-<h2>🛍️ Order Details</h2>
-
-<div id="summary" class="summary"></div>
-
-<form onsubmit="placeOrder(event)">
-
-<input
-id="name"
-required
-placeholder="Customer Name"
->
-
-<input
-id="phone"
-required
-type="tel"
-placeholder="Mobile Number"
->
-
-<textarea
-id="address"
-required
-rows="3"
-placeholder="Delivery Address"
-></textarea>
-
-<button class="order">
-Place Order
-</button>
-
-<button
-type="button"
-class="whatsapp"
-onclick="sendWhatsApp()"
->
-📱 WhatsApp पर Order भेजें
-</button>
-
-</form>
-
-</div>
-</div>
 
 
 <script>
 
-/* =========================
-   WHATSAPP NUMBER
-   ========================= */
-
-const WHATSAPP_NUMBER = "919718790985";
-
-
-/* =========================
+/* =========================================
    PRODUCTS
-   ========================= */
+========================================= */
 
-const products = [
+let products = [
 
-[
-"Remote Car",
-799,
-999,
-"Vehicles",
-"https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=800&q=85"
-],
+  {
+    name:"Remote Control Car",
+    price:499,
+    oldPrice:699,
+    image:"https://images.unsplash.com/photo-1594784055411-6f3c0c2d2f0c?auto=format&fit=crop&w=800&q=80"
+  },
 
-[
-"Teddy Bear",
-499,
-699,
-"Soft Toys",
-"https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=800&q=85"
-],
+  {
+    name:"Cute Teddy Bear",
+    price:299,
+    oldPrice:399,
+    image:"https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=800&q=80"
+  },
 
-[
-"Robot Toy",
-899,
-1199,
-"Robots",
-"https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=85"
-],
+  {
+    name:"Toy Building Blocks",
+    price:199,
+    oldPrice:299,
+    image:"https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80"
+  },
 
-[
-"Building Blocks",
-599,
-799,
-"Games",
-"https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=85"
-],
+  {
+    name:"Colorful Toy",
+    price:249,
+    oldPrice:349,
+    image:"https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=800&q=80"
+  },
 
-[
-"Puzzle Game",
-299,
-399,
-"Games",
-"https://images.unsplash.com/photo-1606503153255-59d8b8b8215a?auto=format&fit=crop&w=800&q=85"
-],
+  {
+    name:"Toy Robot",
+    price:349,
+    oldPrice:499,
+    image:"https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80"
+  },
 
-[
-"Toy Train",
-699,
-899,
-"Vehicles",
-"https://images.unsplash.com/photo-1514322380348-1f4c4d7e2b1f?auto=format&fit=crop&w=800&q=85"
-],
-
-[
-"Doll",
-449,
-599,
-"Dolls",
-"https://images.unsplash.com/photo-1599623560574-39d485900c95?auto=format&fit=crop&w=800&q=85"
-],
-
-[
-"Toy Airplane",
-549,
-749,
-"Vehicles",
-"https://images.unsplash.com/photo-1521727857535-28d2040112e7?auto=format&fit=crop&w=800&q=85"
-],
-
-[
-"Musical Toy",
-349,
-499,
-"Music",
-"https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=800&q=85"
-],
-
-[
-"Magic Ball",
-249,
-349,
-"Games",
-"https://images.unsplash.com/photo-1614632537190-23e4146777db?auto=format&fit=crop&w=800&q=85"
-]
+  {
+    name:"Toy Car",
+    price:199,
+    oldPrice:299,
+    image:"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80"
+  }
 
 ];
 
 
-let active="All";
-let cart=[];
+/* =========================================
+   SHOW PRODUCTS
+========================================= */
 
+function showProducts(list=products){
 
-/* =========================
-   CATEGORIES
-   ========================= */
+  const box=document.getElementById("products");
 
-const cats=[
-"All",
-...new Set(products.map(p=>p[3]))
-];
+  box.innerHTML="";
 
-document.getElementById("cats").innerHTML=
+  list.forEach(product=>{
 
-cats.map(c=>`
+    const realIndex=products.indexOf(product);
 
-<button
-class="cat ${c==="All"?"on":""}"
-onclick="pick('${c}',this)"
->
-${c}
-</button>
+    box.innerHTML += `
 
-`).join("");
+      <div class="card">
 
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+        >
 
-function pick(c,b){
+        <div class="card-content">
 
-active=c;
+          <h3>${product.name}</h3>
 
-document
-.querySelectorAll(".cat")
-.forEach(x=>x.classList.remove("on"));
+          <div class="price">
 
-b.classList.add("on");
+            ₹${product.price}
 
-render();
+            ${
+              product.oldPrice
+              ?
+              `<span class="old-price">
+                ₹${product.oldPrice}
+              </span>`
+              :
+              ""
+            }
 
+          </div>
+
+          <button
+            class="buy"
+            onclick="buyProduct(${realIndex})"
+          >
+            🛒 WhatsApp पर Order करें
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  });
+
+  document.getElementById("noResult").style.display =
+    list.length === 0 ? "block" : "none";
 }
 
 
-/* =========================
+/* =========================================
    SMOOTH SEARCH
-   ========================= */
+========================================= */
 
 let searchTimer;
 
@@ -493,275 +579,320 @@ document
 .getElementById("search")
 .addEventListener("input",function(){
 
-clearTimeout(searchTimer);
+  clearTimeout(searchTimer);
 
-searchTimer=setTimeout(function(){
+  searchTimer=setTimeout(()=>{
 
-render();
+    const text=this.value
+      .toLowerCase()
+      .trim();
 
-},50);
+    const result=products.filter(product=>
+      product.name
+      .toLowerCase()
+      .includes(text)
+    );
 
-});
+    showProducts(result);
 
-
-function render(){
-
-let q=document
-.getElementById("search")
-.value
-.trim()
-.toLowerCase();
-
-let a=products
-.map((p,i)=>({p,i}))
-.filter(x=>{
-
-let name=x.p[0].toLowerCase();
-let category=x.p[3].toLowerCase();
-
-return (
-
-(active==="All" || x.p[3]===active)
-
-&&
-
-(
-name.includes(q)
-||
-category.includes(q)
-)
-
-);
+  },100);
 
 });
 
 
-document.getElementById("grid").innerHTML=
-
-a.length
-
-?
-
-a.map(x=>`
-
-<article class="card">
-
-<div class="pic">
-
-<img
-src="${x.p[4]}"
-alt="${x.p[0]}"
-loading="lazy"
->
-
-</div>
-
-<div class="info">
-
-<h3>${x.p[0]}</h3>
-
-<span class="price">
-₹${x.p[1]}
-</span>
-
-<span class="old">
-₹${x.p[2]}
-</span>
-
-<button
-class="buy"
-onclick="buy(${x.i})"
->
-Buy Now
-</button>
-
-</div>
-
-</article>
-
-`).join("")
-
-:
-
-`
-
-<div style="
-grid-column:1/-1;
-text-align:center;
-padding:30px;
-background:#fff;
-border-radius:15px
-">
-
-🔍 Toy nahi mila.
-
-<br>
-
-Thoda alag naam se search karke dekhein.
-
-</div>
-
-`;
-
-}
-
-
-/* =========================
-   BUY
-   ========================= */
-
-function buy(i){
-
-cart=[products[i]];
-
-document.getElementById("count").textContent=cart.length;
-
-openCart();
-
-}
-
-
-/* =========================
-   CART
-   ========================= */
-
-function openCart(){
-
-if(!cart.length){
-
-alert("Pehle koi toy select karein.");
-
-return;
-
-}
-
-document.getElementById("summary").innerHTML=
-
-cart.map(p=>
-`<b>${p[0]}</b> — ₹${p[1]}`
-).join("<br>")
-
-+
-
-"<hr><b>Total: ₹"+
-cart.reduce((s,p)=>s+p[1],0)
-+"</b>";
-
-document.getElementById("modal").style.display="block";
-
-}
-
-
-function closeModal(){
-
-document.getElementById("modal").style.display="none";
-
-}
-
-
-/* =========================
-   NORMAL ORDER
-   ========================= */
-
-function placeOrder(e){
-
-e.preventDefault();
-
-let total=
-cart.reduce((s,p)=>s+p[1],0);
-
-alert(
-"Order details ready!\n\n"+
-"Name: "+document.getElementById("name").value+
-"\nMobile: "+document.getElementById("phone").value+
-"\nAddress: "+document.getElementById("address").value+
-"\nTotal: ₹"+total+
-"\n\nNote: यह demo order है।"
-);
-
-}
-
-
-/* =========================
+/* =========================================
    WHATSAPP ORDER
-   ========================= */
+========================================= */
 
-function sendWhatsApp(){
+function buyProduct(index){
 
-if(!cart.length){
+  const product=products[index];
 
-alert("Pehle koi toy select karein.");
+  const message=
+    "Hello, mujhe " +
+    product.name +
+    " खरीदना है। कीमत ₹" +
+    product.price +
+    " है।";
 
-return;
+  /*
+    आपका WhatsApp नंबर:
+    +91 9718790985
 
-}
+    WhatsApp link में + और spaces नहीं लगते।
+  */
 
-let total=
-cart.reduce((s,p)=>s+p[1],0);
+  const whatsappNumber="919718790985";
 
-let productText=
-cart.map(p=>
-p[0]+" - ₹"+p[1]
-).join("\n");
+  const url=
+    "https://wa.me/" +
+    whatsappNumber +
+    "?text=" +
+    encodeURIComponent(message);
 
-let customerName=
-document.getElementById("name").value;
-
-let customerPhone=
-document.getElementById("phone").value;
-
-let customerAddress=
-document.getElementById("address").value;
-
-
-if(!customerName || !customerPhone || !customerAddress){
-
-alert("Please Name, Mobile Number aur Address bharein.");
-
-return;
-
+  window.open(url,"_blank");
 }
 
 
-let message=
+/* =========================================
+   ADD NEW PRODUCT
+========================================= */
 
-"🛍️ *Arihant Tool Order*\n\n"+
+function addProduct(){
 
-"📦 *Product:*\n"+
-productText+
+  const name=
+    document.getElementById("newName")
+    .value.trim();
 
-"\n\n💰 *Total: ₹"+
-total+"*"+
+  const price=
+    Number(
+      document.getElementById("newPrice").value
+    );
 
-"\n\n👤 *Name:* "+
-customerName+
+  const oldPrice=
+    Number(
+      document.getElementById("newOldPrice").value
+    );
 
-"\n📱 *Mobile:* "+
-customerPhone+
+  const image=
+    document.getElementById("newImage")
+    .value.trim();
 
-"\n📍 *Address:* "+
-customerAddress+
+  if(!name || !price || !image){
 
-"\n\n🙏 Arihant Tool se order";
+    alert(
+      "कृपया Toy का नाम, कीमत और Photo डालें।"
+    );
 
+    return;
+  }
 
-let url=
-"https://wa.me/"+
-WHATSAPP_NUMBER+
-"?text="+
-encodeURIComponent(message);
+  products.push({
 
+    name:name,
+    price:price,
+    oldPrice:oldPrice || null,
+    image:image
 
-window.open(url,"_blank");
+  });
+
+  showProducts();
+
+  document.getElementById("newName").value="";
+  document.getElementById("newPrice").value="";
+  document.getElementById("newOldPrice").value="";
+  document.getElementById("newImage").value="";
+
+  alert("✅ नया Toy जोड़ दिया गया!");
 
 }
 
 
-/* =========================
+/* =========================================
+   GAME 1 - GUESS NUMBER
+========================================= */
+
+let secretNumber=
+  Math.floor(Math.random()*10)+1;
+
+function guessNumber(){
+
+  const guess=
+    Number(
+      document.getElementById("guessInput").value
+    );
+
+  const result=
+    document.getElementById("guessResult");
+
+  if(guess<1 || guess>10){
+
+    result.innerText=
+      "⚠️ 1 से 10 के बीच नंबर डालो।";
+
+    return;
+  }
+
+  if(guess===secretNumber){
+
+    result.innerText=
+      "🎉 सही जवाब! बहुत बढ़िया!";
+
+    secretNumber=
+      Math.floor(Math.random()*10)+1;
+
+  }else{
+
+    result.innerText=
+      "❌ गलत! फिर से कोशिश करो।";
+  }
+
+}
+
+
+/* =========================================
+   GAME 2 - ROCK PAPER SCISSORS
+========================================= */
+
+function playRPS(player){
+
+  const choices=[
+    "rock",
+    "paper",
+    "scissors"
+  ];
+
+  const computer=
+    choices[
+      Math.floor(Math.random()*3)
+    ];
+
+  let result="";
+
+  if(player===computer){
+
+    result="🤝 Draw!";
+
+  }else if(
+
+    (player==="rock" && computer==="scissors") ||
+    (player==="paper" && computer==="rock") ||
+    (player==="scissors" && computer==="paper")
+
+  ){
+
+    result="🎉 तुम जीत गए!";
+
+  }else{
+
+    result="😄 Computer जीत गया!";
+
+  }
+
+  document
+    .getElementById("rpsResult")
+    .innerText=
+      result +
+      " Computer: " +
+      computer;
+}
+
+
+/* =========================================
+   GAME 3 - MEMORY MATCH
+========================================= */
+
+const memoryEmojis=[
+  "🐶","🐱",
+  "🦊","🐼",
+  "🐸","🐵",
+  "🦁","🐯"
+];
+
+let memoryCards=[];
+let firstCard=null;
+let secondCard=null;
+let lockBoard=false;
+
+
+function startMemory(){
+
+  const board=
+    document.getElementById("memoryBoard");
+
+  board.innerHTML="";
+
+  memoryCards=[
+    ...memoryEmojis,
+    ...memoryEmojis
+  ];
+
+  memoryCards.sort(
+    ()=>Math.random()-0.5
+  );
+
+  firstCard=null;
+  secondCard=null;
+  lockBoard=false;
+
+  memoryCards.forEach((emoji,index)=>{
+
+    const card=
+      document.createElement("div");
+
+    card.className="memory-card";
+
+    card.innerText="❓";
+
+    card.onclick=()=>flipCard(card,emoji);
+
+    board.appendChild(card);
+
+  });
+
+}
+
+
+function flipCard(card,emoji){
+
+  if(
+    lockBoard ||
+    card===firstCard ||
+    card.innerText!=="❓"
+  ){
+
+    return;
+  }
+
+  card.innerText=emoji;
+
+  if(!firstCard){
+
+    firstCard=card;
+    return;
+
+  }
+
+  secondCard=card;
+
+  lockBoard=true;
+
+  if(
+    firstCard.innerText===
+    secondCard.innerText
+  ){
+
+    firstCard.style.opacity=".5";
+    secondCard.style.opacity=".5";
+
+    firstCard=null;
+    secondCard=null;
+    lockBoard=false;
+
+  }else{
+
+    setTimeout(()=>{
+
+      firstCard.innerText="❓";
+      secondCard.innerText="❓";
+
+      firstCard=null;
+      secondCard=null;
+      lockBoard=false;
+
+    },700);
+
+  }
+
+}
+
+
+/* =========================================
    START
-   ========================= */
+========================================= */
 
-render();
+showProducts();
+startMemory();
 
 </script>
 
