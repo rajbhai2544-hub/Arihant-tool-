@@ -1,898 +1,545 @@
-l<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-
-<title>Arihant Tool - Online Toy Store</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>Battle Arena</title>
 
 <style>
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:#222;
-  background:
-    radial-gradient(circle at top left,#fff3b0aa,transparent 35%),
-    radial-gradient(circle at bottom right,#ffc1e3aa,transparent 35%),
-    linear-gradient(135deg,#e0f7ff,#fff0f7,#fffbe6);
-  background-attachment:fixed;
+ margin:0;
+ background:#07111f;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
+ touch-action:none;
 }
-
-/* HEADER */
-header{
-  background:linear-gradient(135deg,#ff512f,#dd2476,#6a5cff);
-  color:white;
-  padding:20px 15px;
-  text-align:center;
-  box-shadow:0 4px 15px #777;
+#game{
+ position:relative;
+ width:100vw;
+ height:100vh;
+ overflow:hidden;
+ background:
+ linear-gradient(#0004,#0004),
+ repeating-linear-gradient(45deg,#173b2a 0 25px,#1d4930 25px 50px);
 }
-
-header h1{
-  margin:0;
-  font-size:30px;
+#hud{
+ position:absolute;
+ top:10px;
+ left:10px;
+ right:10px;
+ z-index:20;
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ font-weight:bold;
 }
-
-header p{
-  margin:6px 0 0;
+.box{
+ background:#0009;
+ padding:9px 12px;
+ border-radius:12px;
+ border:1px solid #ffffff33;
 }
-
-/* SEARCH */
-.search-box{
-  max-width:700px;
-  margin:20px auto;
-  padding:0 15px;
+#player{
+ position:absolute;
+ width:38px;
+ height:38px;
+ border-radius:50%;
+ background:#38bdf8;
+ border:3px solid white;
+ z-index:8;
+ box-shadow:0 0 15px #38bdf8;
 }
-
-#search{
-  width:100%;
-  padding:16px 20px;
-  border:2px solid #ff512f;
-  border-radius:35px;
-  font-size:17px;
-  outline:none;
-  background:white;
-  box-shadow:0 5px 18px #aaa;
-  transition:.25s;
+#player:after{
+ content:"";
+ position:absolute;
+ width:22px;
+ height:7px;
+ background:#111;
+ right:-17px;
+ top:13px;
+ border-radius:5px;
+ transform-origin:left center;
 }
-
-#search:focus{
-  border-color:#6a5cff;
-  box-shadow:0 5px 22px #888;
-  transform:scale(1.01);
+.enemy{
+ position:absolute;
+ width:34px;
+ height:34px;
+ border-radius:50%;
+ background:#ef4444;
+ border:3px solid #fecaca;
+ z-index:7;
 }
-
-/* MAIN */
-.container{
-  max-width:1100px;
-  margin:auto;
-  padding:10px 15px 40px;
+.bullet{
+ position:absolute;
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#fde047;
+ box-shadow:0 0 8px #fde047;
+ z-index:10;
 }
-
-.products{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
+.coin{
+ position:absolute;
+ font-size:25px;
+ z-index:6;
 }
-
-/* PRODUCT CARD */
-.card{
-  background:#ffffffee;
-  border-radius:18px;
-  overflow:hidden;
-  box-shadow:0 6px 18px #9998;
-  transition:.25s;
-  border:1px solid #ffffff;
+#zone{
+ position:absolute;
+ border:4px solid #60a5fa;
+ border-radius:50%;
+ width:85vw;
+ height:85vw;
+ max-width:700px;
+ max-height:700px;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ box-shadow:0 0 40px #2563eb55 inset;
+ pointer-events:none;
+ z-index:3;
 }
-
-.card:hover{
-  transform:translateY(-6px);
-  box-shadow:0 12px 25px #7778;
+#menu,#gameover{
+ position:absolute;
+ inset:0;
+ background:#020617dd;
+ z-index:50;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
 }
-
-.card img{
-  width:100%;
-  height:220px;
-  object-fit:cover;
-  display:block;
+#gameover{display:none}
+h1{font-size:42px;margin:0 0 10px}
+input{
+ padding:14px;
+ width:240px;
+ border:0;
+ border-radius:12px;
+ font-size:18px;
+ text-align:center;
 }
-
-.card-content{
-  padding:15px;
-}
-
-.card h3{
-  margin:0 0 8px;
-  font-size:20px;
-}
-
-.price{
-  color:#e63946;
-  font-size:21px;
-  font-weight:bold;
-  margin:8px 0;
-}
-
-.old-price{
-  color:#888;
-  text-decoration:line-through;
-  font-size:14px;
-  margin-left:5px;
-}
-
 button{
-  border:0;
-  padding:11px 16px;
-  border-radius:25px;
-  cursor:pointer;
-  font-weight:bold;
-  transition:.2s;
+ margin-top:15px;
+ padding:13px 25px;
+ border:0;
+ border-radius:25px;
+ background:#22c55e;
+ color:white;
+ font-size:18px;
+ font-weight:bold;
 }
-
-button:active{
-  transform:scale(.96);
+#controls{
+ position:absolute;
+ bottom:20px;
+ left:20px;
+ z-index:30;
+ display:grid;
+ grid-template-columns:55px 55px 55px;
+ grid-template-rows:55px 55px 55px;
+ gap:5px;
 }
-
-.buy{
-  background:#25d366;
-  color:white;
-  width:100%;
-  font-size:16px;
+.ctrl{
+ background:#0008;
+ border:1px solid #ffffff55;
+ border-radius:15px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:24px;
 }
-
-.buy:hover{
-  background:#128c45;
+.empty{visibility:hidden}
+#fire{
+ position:absolute;
+ right:25px;
+ bottom:45px;
+ width:90px;
+ height:90px;
+ border-radius:50%;
+ background:#dc2626cc;
+ border:4px solid #fecaca;
+ z-index:30;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:32px;
 }
-
-.no-result{
-  text-align:center;
-  display:none;
-  padding:30px;
-  font-size:18px;
-}
-
-/* ADD PRODUCT */
-.admin{
-  background:#ffffffee;
-  max-width:700px;
-  margin:30px auto;
-  padding:20px;
-  border-radius:18px;
-  box-shadow:0 5px 18px #9998;
-}
-
-.admin h2{
-  margin-top:0;
-}
-
-.admin input{
-  width:100%;
-  padding:13px;
-  margin:7px 0;
-  border:1px solid #bbb;
-  border-radius:10px;
-  outline:none;
-}
-
-.admin input:focus{
-  border-color:#ff512f;
-}
-
-.add{
-  background:linear-gradient(135deg,#ff512f,#dd2476);
-  color:white;
-  width:100%;
-  margin-top:8px;
-}
-
-/* GAMES */
-.games{
-  margin:30px auto;
-  max-width:900px;
-}
-
-.games-title{
-  text-align:center;
-  font-size:27px;
-  margin-bottom:18px;
-}
-
-.game{
-  background:#ffffffee;
-  margin:18px 0;
-  padding:20px;
-  border-radius:18px;
-  box-shadow:0 5px 18px #9998;
-  text-align:center;
-}
-
-.game h3{
-  margin-top:0;
-}
-
-.game input{
-  padding:12px;
-  border:1px solid #aaa;
-  border-radius:10px;
-  width:180px;
-  max-width:100%;
-}
-
-.game-btn{
-  background:#6a5cff;
-  color:white;
-  margin:5px;
-}
-
-.game-result{
-  font-weight:bold;
-  margin-top:12px;
-  min-height:25px;
-}
-
-/* MEMORY GAME */
-.memory-board{
-  display:grid;
-  grid-template-columns:repeat(4,60px);
-  justify-content:center;
-  gap:8px;
-  margin-top:15px;
-}
-
-.memory-card{
-  width:60px;
-  height:60px;
-  border-radius:10px;
-  background:#6a5cff;
-  color:white;
-  font-size:25px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  cursor:pointer;
-}
-
-footer{
-  background:#222;
-  color:white;
-  text-align:center;
-  padding:20px;
-  margin-top:30px;
-}
-
-@media(max-width:500px){
-
-  header h1{
-    font-size:25px;
-  }
-
-  .card img{
-    height:200px;
-  }
-
-  .memory-board{
-    grid-template-columns:repeat(4,55px);
-  }
-
-  .memory-card{
-    width:55px;
-    height:55px;
-  }
+.small{
+ opacity:.8;
+ font-size:14px;
+ margin-top:10px;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>🧸 Arihant Tool</h1>
-  <p>Online Toy Store 🎁 | Games 🎮</p>
-</header>
+<div id="game">
 
-<!-- SEARCH -->
-<div class="search-box">
-  <input
-    type="text"
-    id="search"
-    placeholder="🔍 Toy खोजें..."
-    autocomplete="off"
-  >
-</div>
+ <div id="hud">
+   <div class="box">👤 <span id="name">Player</span></div>
+   <div class="box">❤️ <span id="hp">100</span></div>
+   <div class="box">🪙 <span id="coins">0</span></div>
+   <div class="box">🏆 <span id="score">0</span></div>
+ </div>
 
-<div class="container">
+ <div id="zone"></div>
+ <div id="player"></div>
 
-  <!-- PRODUCTS -->
-  <div class="products" id="products"></div>
+ <div id="controls">
+   <div class="ctrl empty"></div>
+   <div class="ctrl" data-key="up">⬆️</div>
+   <div class="ctrl empty"></div>
+   <div class="ctrl" data-key="left">⬅️</div>
+   <div class="ctrl" data-key="down">⬇️</div>
+   <div class="ctrl" data-key="right">➡️</div>
+ </div>
 
-  <div class="no-result" id="noResult">
-    😔 कोई Toy नहीं मिला
-  </div>
+ <div id="fire">🔫</div>
 
-  <!-- ADD PRODUCT -->
-  <div class="admin">
+ <div id="menu">
+   <h1>⚔️ BATTLE ARENA</h1>
+   <p>अपना खिलाड़ी नाम डालो</p>
+   <input id="username" placeholder="Player Name" maxlength="15">
+   <button onclick="startGame()">START BATTLE</button>
+   <div class="small">WASD / Arrow Keys से चलें • FIRE से गोली चलाएँ</div>
+ </div>
 
-    <h2>➕ नया Toy जोड़ें</h2>
-
-    <input id="newName" placeholder="Toy का नाम">
-
-    <input
-      id="newPrice"
-      type="number"
-      placeholder="Toy की कीमत"
-    >
-
-    <input
-      id="newOldPrice"
-      type="number"
-      placeholder="पुरानी कीमत (Optional)"
-    >
-
-    <input
-      id="newImage"
-      placeholder="Photo का URL"
-    >
-
-    <button class="add" onclick="addProduct()">
-      ➕ नया Toy जोड़ें
-    </button>
-
-  </div>
-
-  <!-- GAMES -->
-  <div class="games">
-
-    <h2 class="games-title">
-      🎮 छोटे-छोटे Games
-    </h2>
-
-    <!-- GUESS NUMBER -->
-    <div class="game">
-
-      <h3>🎯 Guess Number</h3>
-
-      <p>1 से 10 के बीच नंबर Guess करो!</p>
-
-      <input
-        type="number"
-        id="guessInput"
-        min="1"
-        max="10"
-        placeholder="1 - 10"
-      >
-
-      <br><br>
-
-      <button
-        class="game-btn"
-        onclick="guessNumber()"
-      >
-        🎯 Guess
-      </button>
-
-      <div
-        class="game-result"
-        id="guessResult"
-      ></div>
-
-    </div>
-
-    <!-- ROCK PAPER SCISSORS -->
-    <div class="game">
-
-      <h3>✊ Rock Paper Scissors</h3>
-
-      <p>अपना choice चुनो:</p>
-
-      <button
-        class="game-btn"
-        onclick="playRPS('rock')"
-      >
-        ✊ Rock
-      </button>
-
-      <button
-        class="game-btn"
-        onclick="playRPS('paper')"
-      >
-        ✋ Paper
-      </button>
-
-      <button
-        class="game-btn"
-        onclick="playRPS('scissors')"
-      >
-        ✌️ Scissors
-      </button>
-
-      <div
-        class="game-result"
-        id="rpsResult"
-      ></div>
-
-    </div>
-
-    <!-- MEMORY GAME -->
-    <div class="game">
-
-      <h3>🧠 Memory Match</h3>
-
-      <p>एक जैसे दो Emoji खोजो!</p>
-
-      <button
-        class="game-btn"
-        onclick="startMemory()"
-      >
-        🔄 New Game
-      </button>
-
-      <div
-        class="memory-board"
-        id="memoryBoard"
-      ></div>
-
-    </div>
-
-  </div>
+ <div id="gameover">
+   <h1>💥 GAME OVER</h1>
+   <p id="result"></p>
+   <button onclick="startGame()">PLAY AGAIN</button>
+ </div>
 
 </div>
-
-<footer>
-
-  <b>🧸 Arihant Tool</b>
-
-  <br>
-
-  Online Toy Store 🎁
-
-  <br><br>
-
-  © 2026 Arihant Tool
-
-</footer>
-
 
 <script>
+const game=document.getElementById("game");
+const playerEl=document.getElementById("player");
 
-/* =========================================
-   PRODUCTS
-========================================= */
+let player={x:innerWidth/2,y:innerHeight/2};
+let hp=100;
+let coins=0;
+let score=0;
+let running=false;
 
-let products = [
+let keys={};
+let enemies=[];
+let bullets=[];
+let coinItems=[];
 
-  {
-    name:"Remote Control Car",
-    price:499,
-    oldPrice:699,
-    image:"https://images.unsplash.com/photo-1594784055411-6f3c0c2d2f0c?auto=format&fit=crop&w=800&q=80"
-  },
+let enemyTimer;
+let coinTimer;
+let lastShot=0;
 
-  {
-    name:"Cute Teddy Bear",
-    price:299,
-    oldPrice:399,
-    image:"https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=800&q=80"
-  },
+const savedName=localStorage.getItem("battleName");
+if(savedName) document.getElementById("username").value=savedName;
 
-  {
-    name:"Toy Building Blocks",
-    price:199,
-    oldPrice:299,
-    image:"https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80"
-  },
+function startGame(){
 
-  {
-    name:"Colorful Toy",
-    price:249,
-    oldPrice:349,
-    image:"https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=800&q=80"
-  },
+ const name=document.getElementById("username").value.trim() || "Player";
+ localStorage.setItem("battleName",name);
+ document.getElementById("name").textContent=name;
 
-  {
-    name:"Toy Robot",
-    price:349,
-    oldPrice:499,
-    image:"https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80"
-  },
+ hp=100;
+ coins=0;
+ score=0;
 
-  {
-    name:"Toy Car",
-    price:199,
-    oldPrice:299,
-    image:"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80"
-  }
+ enemies.forEach(e=>e.el.remove());
+ bullets.forEach(b=>b.el.remove());
+ coinItems.forEach(c=>c.el.remove());
 
-];
+ enemies=[];
+ bullets=[];
+ coinItems=[];
 
+ player.x=innerWidth/2;
+ player.y=innerHeight/2;
 
-/* =========================================
-   SHOW PRODUCTS
-========================================= */
+ document.getElementById("hp").textContent=hp;
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("score").textContent=score;
 
-function showProducts(list=products){
+ document.getElementById("menu").style.display="none";
+ document.getElementById("gameover").style.display="none";
 
-  const box=document.getElementById("products");
+ running=true;
 
-  box.innerHTML="";
+ clearInterval(enemyTimer);
+ clearInterval(coinTimer);
 
-  list.forEach(product=>{
+ enemyTimer=setInterval(createEnemy,1200);
+ coinTimer=setInterval(createCoin,2500);
 
-    const realIndex=products.indexOf(product);
-
-    box.innerHTML += `
-
-      <div class="card">
-
-        <img
-          src="${product.image}"
-          alt="${product.name}"
-          loading="lazy"
-        >
-
-        <div class="card-content">
-
-          <h3>${product.name}</h3>
-
-          <div class="price">
-
-            ₹${product.price}
-
-            ${
-              product.oldPrice
-              ?
-              `<span class="old-price">
-                ₹${product.oldPrice}
-              </span>`
-              :
-              ""
-            }
-
-          </div>
-
-          <button
-            class="buy"
-            onclick="buyProduct(${realIndex})"
-          >
-            🛒 WhatsApp पर Order करें
-          </button>
-
-        </div>
-
-      </div>
-
-    `;
-
-  });
-
-  document.getElementById("noResult").style.display =
-    list.length === 0 ? "block" : "none";
+ requestAnimationFrame(loop);
 }
 
+function createEnemy(){
 
-/* =========================================
-   SMOOTH SEARCH
-========================================= */
+ if(!running)return;
 
-let searchTimer;
+ const el=document.createElement("div");
+ el.className="enemy";
 
-document
-.getElementById("search")
-.addEventListener("input",function(){
+ let x=Math.random()*innerWidth;
+ let y=Math.random()*innerHeight;
 
-  clearTimeout(searchTimer);
+ if(Math.abs(x-player.x)<180) x+=200;
 
-  searchTimer=setTimeout(()=>{
+ el.style.left=x+"px";
+ el.style.top=y+"px";
 
-    const text=this.value
-      .toLowerCase()
-      .trim();
+ game.appendChild(el);
 
-    const result=products.filter(product=>
-      product.name
-      .toLowerCase()
-      .includes(text)
-    );
+ enemies.push({
+   el,
+   x,
+   y,
+   hp:30,
+   speed:0.7+Math.random()*0.7
+ });
+}
 
-    showProducts(result);
+function createCoin(){
 
-  },100);
+ if(!running)return;
+
+ const el=document.createElement("div");
+ el.className="coin";
+ el.textContent="🪙";
+
+ const x=40+Math.random()*(innerWidth-80);
+ const y=80+Math.random()*(innerHeight-160);
+
+ el.style.left=x+"px";
+ el.style.top=y+"px";
+
+ game.appendChild(el);
+
+ coinItems.push({el,x,y});
+}
+
+function shoot(){
+
+ if(!running)return;
+
+ const now=Date.now();
+
+ if(now-lastShot<180)return;
+
+ lastShot=now;
+
+ let target=null;
+ let dist=Infinity;
+
+ enemies.forEach(e=>{
+   const d=Math.hypot(e.x-player.x,e.y-player.y);
+   if(d<dist){
+     dist=d;
+     target=e;
+   }
+ });
+
+ if(!target)return;
+
+ const dx=target.x-player.x;
+ const dy=target.y-player.y;
+ const len=Math.hypot(dx,dy)||1;
+
+ const bullet=document.createElement("div");
+ bullet.className="bullet";
+
+ bullet.style.left=player.x+"px";
+ bullet.style.top=player.y+"px";
+
+ game.appendChild(bullet);
+
+ bullets.push({
+   el:bullet,
+   x:player.x,
+   y:player.y,
+   vx:dx/len*9,
+   vy:dy/len*9
+ });
+}
+
+function loop(){
+
+ if(!running)return;
+
+ movePlayer();
+ updateEnemies();
+ updateBullets();
+ updateCoins();
+
+ requestAnimationFrame(loop);
+}
+
+function movePlayer(){
+
+ let dx=0,dy=0;
+
+ if(keys.ArrowUp||keys.w||keys.up)dy=-4;
+ if(keys.ArrowDown||keys.s||keys.down)dy=4;
+ if(keys.ArrowLeft||keys.a||keys.left)dx=-4;
+ if(keys.ArrowRight||keys.d||keys.right)dx=4;
+
+ player.x+=dx;
+ player.y+=dy;
+
+ player.x=Math.max(20,Math.min(innerWidth-20,player.x));
+ player.y=Math.max(60,Math.min(innerHeight-20,player.y));
+
+ playerEl.style.left=(player.x-19)+"px";
+ playerEl.style.top=(player.y-19)+"px";
+}
+
+function updateEnemies(){
+
+ enemies.forEach((e,i)=>{
+
+   const dx=player.x-e.x;
+   const dy=player.y-e.y;
+   const d=Math.hypot(dx,dy)||1;
+
+   e.x+=dx/d*e.speed;
+   e.y+=dy/d*e.speed;
+
+   e.el.style.left=(e.x-17)+"px";
+   e.el.style.top=(e.y-17)+"px";
+
+   if(d<40){
+
+     hp-=0.25;
+
+     document.getElementById("hp").textContent=Math.max(0,Math.floor(hp));
+
+     if(hp<=0) gameOver();
+   }
+ });
+}
+
+function updateBullets(){
+
+ bullets.forEach((b,bi)=>{
+
+   b.x+=b.vx;
+   b.y+=b.vy;
+
+   b.el.style.left=b.x+"px";
+   b.el.style.top=b.y+"px";
+
+   if(
+     b.x<0||b.x>innerWidth||
+     b.y<0||b.y>innerHeight
+   ){
+     b.el.remove();
+     bullets.splice(bi,1);
+     return;
+   }
+
+   enemies.forEach((e,ei)=>{
+
+     if(Math.hypot(b.x-e.x,b.y-e.y)<25){
+
+       e.hp-=30;
+
+       b.el.remove();
+       bullets.splice(bi,1);
+
+       if(e.hp<=0){
+
+         e.el.remove();
+         enemies.splice(ei,1);
+
+         score+=10;
+         coins+=5;
+
+         document.getElementById("score").textContent=score;
+         document.getElementById("coins").textContent=coins;
+
+         localStorage.setItem("bestScore",score);
+       }
+     }
+   });
+ });
+}
+
+function updateCoins(){
+
+ coinItems.forEach((c,i)=>{
+
+   if(Math.hypot(player.x-c.x,player.y-c.y)<35){
+
+     coins+=10;
+     score+=5;
+
+     document.getElementById("coins").textContent=coins;
+     document.getElementById("score").textContent=score;
+
+     c.el.remove();
+     coinItems.splice(i,1);
+   }
+ });
+}
+
+function gameOver(){
+
+ if(!running)return;
+
+ running=false;
+
+ clearInterval(enemyTimer);
+ clearInterval(coinTimer);
+
+ document.getElementById("result").innerHTML=
+   "🏆 Score: <b>"+score+"</b><br>🪙 Coins: <b>"+coins+"</b>";
+
+ document.getElementById("gameover").style.display="flex";
+}
+
+document.addEventListener("keydown",e=>{
+ keys[e.key]=true;
+});
+
+document.addEventListener("keyup",e=>{
+ keys[e.key]=false;
+});
+
+document.querySelectorAll(".ctrl").forEach(btn=>{
+
+ const key=btn.dataset.key;
+
+ if(!key)return;
+
+ btn.addEventListener("touchstart",e=>{
+   e.preventDefault();
+   keys[key]=true;
+ });
+
+ btn.addEventListener("touchend",e=>{
+   e.preventDefault();
+   keys[key]=false;
+ });
+
+ btn.addEventListener("mousedown",()=>{
+   keys[key]=true;
+ });
+
+ btn.addEventListener("mouseup",()=>{
+   keys[key]=false;
+ });
 
 });
 
-
-/* =========================================
-   WHATSAPP ORDER
-========================================= */
-
-function buyProduct(index){
-
-  const product=products[index];
-
-  const message=
-    "Hello, mujhe " +
-    product.name +
-    " खरीदना है। कीमत ₹" +
-    product.price +
-    " है।";
-
-  /*
-    आपका WhatsApp नंबर:
-    +91 9718790985
-
-    WhatsApp link में + और spaces नहीं लगते।
-  */
-
-  const whatsappNumber="919718790985";
-
-  const url=
-    "https://wa.me/" +
-    whatsappNumber +
-    "?text=" +
-    encodeURIComponent(message);
-
-  window.open(url,"_blank");
-}
-
-
-/* =========================================
-   ADD NEW PRODUCT
-========================================= */
-
-function addProduct(){
-
-  const name=
-    document.getElementById("newName")
-    .value.trim();
-
-  const price=
-    Number(
-      document.getElementById("newPrice").value
-    );
-
-  const oldPrice=
-    Number(
-      document.getElementById("newOldPrice").value
-    );
-
-  const image=
-    document.getElementById("newImage")
-    .value.trim();
-
-  if(!name || !price || !image){
-
-    alert(
-      "कृपया Toy का नाम, कीमत और Photo डालें।"
-    );
-
-    return;
-  }
-
-  products.push({
-
-    name:name,
-    price:price,
-    oldPrice:oldPrice || null,
-    image:image
-
-  });
-
-  showProducts();
-
-  document.getElementById("newName").value="";
-  document.getElementById("newPrice").value="";
-  document.getElementById("newOldPrice").value="";
-  document.getElementById("newImage").value="";
-
-  alert("✅ नया Toy जोड़ दिया गया!");
-
-}
-
-
-/* =========================================
-   GAME 1 - GUESS NUMBER
-========================================= */
-
-let secretNumber=
-  Math.floor(Math.random()*10)+1;
-
-function guessNumber(){
-
-  const guess=
-    Number(
-      document.getElementById("guessInput").value
-    );
-
-  const result=
-    document.getElementById("guessResult");
-
-  if(guess<1 || guess>10){
-
-    result.innerText=
-      "⚠️ 1 से 10 के बीच नंबर डालो।";
-
-    return;
-  }
-
-  if(guess===secretNumber){
-
-    result.innerText=
-      "🎉 सही जवाब! बहुत बढ़िया!";
-
-    secretNumber=
-      Math.floor(Math.random()*10)+1;
-
-  }else{
-
-    result.innerText=
-      "❌ गलत! फिर से कोशिश करो।";
-  }
-
-}
-
-
-/* =========================================
-   GAME 2 - ROCK PAPER SCISSORS
-========================================= */
-
-function playRPS(player){
-
-  const choices=[
-    "rock",
-    "paper",
-    "scissors"
-  ];
-
-  const computer=
-    choices[
-      Math.floor(Math.random()*3)
-    ];
-
-  let result="";
-
-  if(player===computer){
-
-    result="🤝 Draw!";
-
-  }else if(
-
-    (player==="rock" && computer==="scissors") ||
-    (player==="paper" && computer==="rock") ||
-    (player==="scissors" && computer==="paper")
-
-  ){
-
-    result="🎉 तुम जीत गए!";
-
-  }else{
-
-    result="😄 Computer जीत गया!";
-
-  }
-
-  document
-    .getElementById("rpsResult")
-    .innerText=
-      result +
-      " Computer: " +
-      computer;
-}
-
-
-/* =========================================
-   GAME 3 - MEMORY MATCH
-========================================= */
-
-const memoryEmojis=[
-  "🐶","🐱",
-  "🦊","🐼",
-  "🐸","🐵",
-  "🦁","🐯"
-];
-
-let memoryCards=[];
-let firstCard=null;
-let secondCard=null;
-let lockBoard=false;
-
-
-function startMemory(){
-
-  const board=
-    document.getElementById("memoryBoard");
-
-  board.innerHTML="";
-
-  memoryCards=[
-    ...memoryEmojis,
-    ...memoryEmojis
-  ];
-
-  memoryCards.sort(
-    ()=>Math.random()-0.5
-  );
-
-  firstCard=null;
-  secondCard=null;
-  lockBoard=false;
-
-  memoryCards.forEach((emoji,index)=>{
-
-    const card=
-      document.createElement("div");
-
-    card.className="memory-card";
-
-    card.innerText="❓";
-
-    card.onclick=()=>flipCard(card,emoji);
-
-    board.appendChild(card);
-
-  });
-
-}
-
-
-function flipCard(card,emoji){
-
-  if(
-    lockBoard ||
-    card===firstCard ||
-    card.innerText!=="❓"
-  ){
-
-    return;
-  }
-
-  card.innerText=emoji;
-
-  if(!firstCard){
-
-    firstCard=card;
-    return;
-
-  }
-
-  secondCard=card;
-
-  lockBoard=true;
-
-  if(
-    firstCard.innerText===
-    secondCard.innerText
-  ){
-
-    firstCard.style.opacity=".5";
-    secondCard.style.opacity=".5";
-
-    firstCard=null;
-    secondCard=null;
-    lockBoard=false;
-
-  }else{
-
-    setTimeout(()=>{
-
-      firstCard.innerText="❓";
-      secondCard.innerText="❓";
-
-      firstCard=null;
-      secondCard=null;
-      lockBoard=false;
-
-    },700);
-
-  }
-
-}
-
-
-/* =========================================
-   START
-========================================= */
-
-showProducts();
-startMemory();
+document.getElementById("fire").addEventListener("touchstart",e=>{
+ e.preventDefault();
+ shoot();
+});
+
+document.getElementById("fire").addEventListener("click",shoot);
 
 </script>
 
